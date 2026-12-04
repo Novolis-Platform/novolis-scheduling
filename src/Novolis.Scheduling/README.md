@@ -14,7 +14,7 @@ DI-hosted cron job scheduling for .NET generic host: register `ICronJob` impleme
 dotnet add package Novolis.Scheduling
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`), `Microsoft.Extensions.Hosting`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`), `Microsoft.Extensions.Hosting`.
 
 ## Quick start
 
