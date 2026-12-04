@@ -51,7 +51,7 @@ dotnet build Novolis.Scheduling.slnx
 dotnet test Novolis.Scheduling.slnx
 ```
 
-Packages publish to **GitHub Packages** (`2026.1.*`) and **nuget.org** on release. Restore from those feeds only — no local folder feeds.
+Packages publish to **GitHub Packages** (`2027.0.*`) and **nuget.org** on release. Restore from those feeds only — no local folder feeds.
 
 For local cross-repo iteration, open **`Novolis.Platform.slnx`** at the monorepo root (ProjectReference mode).
 
