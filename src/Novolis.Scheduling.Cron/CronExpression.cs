@@ -114,17 +114,23 @@ public sealed class CronExpression
 
     private DateTime GetDateTime(DateTime query, DateTime time)
     {
+        time = ResetClock(time);
+        time = _day.Next(time);
+        if (!_dayOfWeek.Matches(time))
+            time = _dayOfWeek.Next(time);
+
+        return RollForward(query, time);
+    }
+
+    private DateTime ResetClock(DateTime time)
+    {
         time = _second.Reset(time);
         time = _minute.Reset(time);
-        time = _hour.Reset(time);
+        return _hour.Reset(time);
+    }
 
-        time = _day.Next(time);
-
-        if (!_dayOfWeek.Matches(time))
-        {
-            time = _dayOfWeek.Next(time);
-        }
-
+    private DateTime RollForward(DateTime query, DateTime time)
+    {
         if (time <= query || !_month.Matches(time))
         {
             time = _day.Reset(time);
